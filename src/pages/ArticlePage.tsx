@@ -1,6 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, BookOpen, Play, Check, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowLeft, BookOpen, Play, Check, ChevronDown, ChevronUp, X, Volume2 } from 'lucide-react';
 import { getArticleById } from '../data/mockData';
 import { useLearnStore } from '../store/learnStore';
 import { VocabularyCard } from '../components/VocabularyCard';
@@ -24,6 +24,9 @@ export const ArticlePage: React.FC = () => {
   const [showQuestions, setShowQuestions] = useState(false);
   const [videoPlaying, setVideoPlaying] = useState<string | null>(null);
   const [learnedWords, setLearnedWords] = useState<Set<string>>(new Set());
+  const [selectedVocab, setSelectedVocab] = useState<Vocabulary | null>(null);
+  const [tooltipPosition, setTooltipPosition] = useState({ x: 0, y: 0 });
+  const tooltipRef = useRef<HTMLDivElement>(null);
 
   if (!article) {
     return (
@@ -52,6 +55,23 @@ export const ArticlePage: React.FC = () => {
 
   const handleCloseVideo = () => {
     setVideoPlaying(null);
+  };
+
+  const handleVocabClick = (vocabId: string | undefined, event: React.MouseEvent) => {
+    if (!vocabId) return;
+    const vocab = article.vocabulary.find(v => v.id === vocabId);
+    if (vocab) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      setTooltipPosition({
+        x: rect.left + rect.width / 2,
+        y: rect.bottom + 8
+      });
+      setSelectedVocab(vocab);
+    }
+  };
+
+  const handleCloseTooltip = () => {
+    setSelectedVocab(null);
   };
 
   const isAllVocabularyLearned = article.vocabulary.every(v => 
@@ -105,8 +125,8 @@ export const ArticlePage: React.FC = () => {
         part.isHighlight ? (
           <span 
             key={partIdx}
-            className="bg-primary-100 text-primary-700 px-1 rounded cursor-pointer hover:bg-primary-200 transition-colors"
-            title={article.vocabulary.find(v => v.id === part.vocabId)?.definition}
+            className="bg-primary-100 text-primary-700 px-1 rounded cursor-pointer hover:bg-primary-200 transition-colors relative z-10"
+            onClick={(e) => handleVocabClick(part.vocabId, e)}
           >
             {part.text}
           </span>
@@ -119,6 +139,75 @@ export const ArticlePage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50">
+      {/* Vocabulary Tooltip */}
+      {selectedVocab && (
+        <>
+          <div 
+            className="fixed inset-0 z-40" 
+            onClick={handleCloseTooltip}
+          />
+          <div
+            ref={tooltipRef}
+            className="fixed z-50 bg-white rounded-xl shadow-2xl border border-slate-200 p-4 min-w-[280px] max-w-[340px] animate-fade-in"
+            style={{
+              left: Math.min(tooltipPosition.x - 140, window.innerWidth - 360),
+              top: Math.min(tooltipPosition.y, window.innerHeight - 300)
+            }}
+          >
+            <div className="flex items-start justify-between mb-3">
+              <div>
+                <h3 className="text-xl font-bold text-slate-800">{selectedVocab.word}</h3>
+                <div className="flex items-center gap-2 mt-1">
+                  <span className="text-slate-500 font-mono">{selectedVocab.phonetic}</span>
+                  <span className="px-2 py-0.5 bg-primary-50 text-primary-600 text-xs rounded">
+                    {selectedVocab.pos}
+                  </span>
+                </div>
+              </div>
+              <button
+                onClick={handleCloseTooltip}
+                className="w-8 h-8 rounded-lg hover:bg-slate-100 flex items-center justify-center transition-colors"
+              >
+                <X className="w-4 h-4 text-slate-500" />
+              </button>
+            </div>
+            
+            <p className="text-slate-700 mb-3 leading-relaxed">{selectedVocab.definition}</p>
+            
+            {selectedVocab.example && (
+              <div className="p-3 bg-slate-50 rounded-lg">
+                <p className="text-slate-600 text-sm italic">"{selectedVocab.example.sentence}"</p>
+                <p className="text-xs text-slate-400 mt-1">— {selectedVocab.example.source}</p>
+              </div>
+            )}
+            
+            <div className="flex items-center gap-2 mt-4 pt-3 border-t border-slate-100">
+              <button
+                onClick={() => handleVideoPlay(selectedVocab.id)}
+                className="flex-1 flex items-center justify-center gap-2 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors"
+              >
+                <Play className="w-4 h-4" />
+                播放视频
+              </button>
+              <button
+                onClick={() => {
+                  handleMarkLearned(selectedVocab);
+                  handleCloseTooltip();
+                }}
+                disabled={isVocabularyLearned(selectedVocab.id)}
+                className={`px-4 py-2 rounded-lg transition-colors ${
+                  isVocabularyLearned(selectedVocab.id)
+                    ? 'bg-emerald-100 text-emerald-600 cursor-not-allowed'
+                    : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-600'
+                }`}
+              >
+                <Check className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+
       {/* Video Player Modal */}
       {videoPlaying && (
         <VideoPlayer 
