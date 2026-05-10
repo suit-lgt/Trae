@@ -289,8 +289,12 @@ export const ArticlePage: React.FC = () => {
                   </button>
                   
                   {showTranslation && (
-                    <div className="mt-4 p-4 bg-slate-50 rounded-xl text-slate-600 leading-relaxed animate-fade-in">
-                      {article.translation}
+                    <div className="mt-4 space-y-4">
+                      {article.translation.split('\n\n').map((para, idx) => (
+                        <div key={idx} className="p-4 bg-slate-50 rounded-xl text-slate-600 leading-relaxed animate-fade-in">
+                          {para}
+                        </div>
+                      ))}
                     </div>
                   )}
                 </div>

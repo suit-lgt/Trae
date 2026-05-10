@@ -16,7 +16,7 @@ The implications extend beyond economics. There's a growing concern about the so
 Environmental considerations also play a crucial role. Reduced commuting could lead to lower carbon emissions, but if workers relocate to suburban or rural areas, the environmental benefits might be offset by increased local infrastructure development and longer trips for occasional office visits. Cities must balance the desire for compact, sustainable development with the reality of dispersed living patterns.
 
 The future likely involves a hybrid approach. Urban centers will need to reinvent themselves, offering amenities and experiences that cannot be replicated at home. Schools, parks, healthcare facilities, and cultural institutions will become even more vital to urban vitality. The cities that thrive will be those that successfully blend the benefits of remote work with the irreplaceable value of physical community.`,
-    translation: '远程工作的快速转变从根本上改变了我们对城市生活和城市设计的理解。当数百万工作者发现他们可以有效地在家工作时，靠近办公室的传统重要性开始减弱。这种转变引发了人们对城市基础设施、住房需求和社区设计的重新思考。',
+    translation: '远程工作的快速转变从根本上改变了我们对城市生活和城市设计的理解。当数百万工作者发现他们可以有效地在家工作时，靠近办公室的传统重要性开始减弱。这种转变引发了人们对城市基础设施、住房需求和社区设计的重新思考。\n\n城市规划者如今正在努力解决几年前似乎无关紧要的问题。我们是否应该继续大力投资市中心办公区？如何重新利用商业地产？这对于围绕通勤模式设计的公共交通系统意味着什么？\n\n其影响超出了经济范畴。人们越来越关注城市的社会结构。当人们远程工作时，他们可能会失去那些促进创新和社区联系的偶然相遇。曾经服务于办公室工作人员的咖啡店和餐馆现在面临不确定的未来。然而，这一挑战也提供了一个机会，将城市空间重新想象为文化、娱乐和联系的目的地，而不仅仅是商业中心。\n\n环境因素也起着至关重要的作用。通勤减少可能导致碳排放降低，但如果工作者搬迁到郊区或农村地区，环境效益可能会被地方基础设施建设的增加和偶尔办公室访问的长途出行所抵消。城市必须在紧凑、可持续发展的愿望与分散居住模式的现实之间取得平衡。\n\n未来很可能采用混合模式。城市中心需要自我重塑，提供无法在家复制的便利设施和体验。学校、公园、医疗设施和文化机构对城市活力将变得更加重要。繁荣的城市将是那些成功将远程工作的好处与实体社区不可替代的价值相结合的城市。',
     vocabulary: [
       {
         id: 'v1',
@@ -196,7 +196,7 @@ Practitioners of digital minimalism often describe a sense of liberation after r
 Critics, however, warn against viewing digital minimalism as a universal solution. They point out that for many people, social media and digital tools are essential for work, education, and maintaining important relationships. Complete withdrawal from digital life may not be practical or desirable for everyone.
 
 The key, according to most experts, lies in finding balance. Rather than demonizing technology, we should develop healthier relationships with our devices. Setting boundaries, such as designated screen-free times, and prioritizing real-world interactions can help us harness the benefits of technology while minimizing its potential harms.`,
-    translation: '在这样一个被持续连接所主导的时代，一股追求数字极简主义的潮流正在兴起。这一理念主张有意地、专注地使用科技，认为减少屏幕时间可以带来更有意义的体验和改善心理健康。',
+    translation: '在这样一个被持续连接所主导的时代，一股追求数字极简主义的潮流正在兴起。这一理念主张有意地、专注地使用科技，认为减少屏幕时间可以带来更有意义的体验和改善心理健康。\n\n现在普通人花无数小时盯着屏幕，从智能手机到笔记本电脑，不断查看通知和滚动浏览社交媒体动态。这种数字过载与焦虑、抑郁和注意力障碍的发生率增加有关。研究人员发现，数字设备的持续刺激会使我们的认知系统不堪重负，难以集中注意力和进行深度思考。\n\n数字极简主义者认为，我们应该审查自己的技术使用情况，消除不必要的应用程序、社交媒体账户和数字订阅。目标不是完全拒绝技术，而是更有意地使用它。通过精心策划我们的数字生活，我们可以重新获得时间和注意力，投入到真正重要的活动中。\n\n数字极简主义实践者常常描述减少屏幕时间后的一种解放感。他们报告说在日常生活中感觉更专注，体验更深入的对话，并享受更丰富的娱乐活动。有些人甚至发现减少数字消费改善了他们的睡眠质量和整体身体健康。\n\n然而，批评者警告不要将数字极简主义视为万能解决方案。他们指出，对许多人来说，社交媒体和数字工具对于工作、教育和维持重要关系至关重要。完全退出数字生活可能并非对每个人都实用或可取。\n\n大多数专家认为，关键在于找到平衡。与其妖魔化技术，不如与我们的设备建立更健康的关系。设定界限，例如指定无屏幕时间，并优先考虑现实世界的互动，可以帮助我们利用技术的好处，同时最大限度地减少其潜在危害。',
     vocabulary: [
       {
         id: 'v11',
@@ -322,7 +322,7 @@ The implications for education and learning are significant. Students who sacrif
 Fortunately, there are evidence-based strategies for optimizing sleep's memory benefits. Maintaining a consistent sleep schedule, allowing for sufficient sleep duration, and scheduling study sessions before sleep can all enhance the brain's ability to consolidate new information. Some researchers even suggest that brief review of material right before sleep can improve retention.
 
 The future of sleep science may yield even more precise recommendations. As our understanding of the neural mechanisms underlying memory consolidation grows, we may be able to develop targeted interventions to improve learning outcomes. For now, the evidence is clear: sleep is not a luxury to be sacrificed but a biological necessity that supports our cognitive functioning.`,
-    translation: '睡眠长期以来被认为是身体健康所必需的，但新兴研究正在揭示其在记忆巩固中的关键作用。在睡眠期间，大脑并不只是休息——它积极处理和存储一天中收集的信息，将临时记忆转化为长期知识。',
+    translation: '睡眠长期以来被认为是身体健康所必需的，但新兴研究正在揭示其在记忆巩固中的关键作用。在睡眠期间，大脑并不只是休息——它积极处理和存储一天中收集的信息，将临时记忆转化为长期知识。\n\n记忆巩固过程主要发生在深度睡眠阶段，特别是快速眼动（REM）睡眠期间。在这些时期，大脑会重放与新学信息相关的神经模式，加强神经元之间的连接。这种重放机制有助于将新记忆与现有知识结构整合，形成更连贯的心理框架。\n\n不同类型的记忆在不同睡眠阶段得到巩固。涉及技能和习惯的程序性记忆似乎在非快速眼动睡眠期间处理。同时，情绪记忆和复杂的程序性任务似乎受益于快速眼动睡眠。这种专业化表明睡眠中的大脑正在进行复杂的信息处理，仔细分类和存储不同类型的体验。\n\n这对教育和学习的意义重大。为深夜学习牺牲睡眠的学生可能正在破坏他们记忆信息的努力。研究表明，睡眠不足的人难以回忆事实，考试表现不佳，即使他们比休息良好的同龄人花更多时间学习。\n\n幸运的是，有基于证据的策略可以优化睡眠对记忆的益处。保持一致的睡眠时间表、保证充足的睡眠时间以及在睡前安排学习时间，都可以增强大脑巩固新信息的能力。一些研究人员甚至建议在睡前简要复习材料可以提高记忆力。\n\n睡眠科学的未来可能会产生更精确的建议。随着我们对记忆巩固背后的神经机制的理解加深，我们可能能够开发有针对性的干预措施来改善学习成果。目前，证据很清楚：睡眠不是一种可以牺牲的奢侈品，而是支持我们认知功能的生物必需品。',
     vocabulary: [
       {
         id: 'v19',
@@ -441,7 +441,7 @@ The benefits extend beyond academics. Many people report that analog activities 
 Of course, digital tools offer undeniable advantages in certain areas. They provide instant access to vast amounts of information, enable collaborative learning, and accommodate different learning styles. The goal is not to reject technology entirely but to find the right balance between digital and analog approaches.
 
 Educators are increasingly embracing this hybrid model. Rather than choosing one approach exclusively, they incorporate both digital and traditional methods into their teaching. The key is matching the learning activity to its most appropriate medium, using technology where it enhances learning and returning to traditional methods where they prove superior.`,
-    translation: '在一个日益被数字技术主导的世界里，一个意想不到的趋势正在出现：模拟学习方法的复兴。从手写到阅读实体书，许多学习者正在发现传统方法在屏幕时代可以提供独特的好处。',
+    translation: '在一个日益被数字技术主导的世界里，一个意想不到的趋势正在出现：模拟学习方法的复兴。从手写到阅读实体书，许多学习者正在发现传统方法在屏幕时代可以提供独特的好处。\n\n教育研究人员长期以来一直在研究使用数字设备与传统工具学习之间的差异。他们的发现表明，模拟方法的实体性比以前假设的更重要。当学生手写时，他们参与的认知过程与打字时不同。手写较慢的速度迫使信息得到更深层次的处理，从而导致更好的理解和记忆。\n\n神经科学研究支持这些观察结果。使用大脑成像的研究表明，手写会激活与阅读理解、语言处理和记忆形成相关的区域。这种神经参与似乎比在键盘上打字这种更被动的体验产生更强的记忆痕迹。\n\n好处超出了学术范围。许多人报告说，像阅读实体书或保持手写日记这样的模拟活动提供了数字体验所缺乏的存在感和专注力。在一个充满持续通知和信息过载的世界里，模拟学习所需的专注注意力可能感觉像是一种受欢迎的解脱。\n\n当然，数字工具在某些领域提供不可否认的优势。它们提供对大量信息的即时访问，实现协作学习，并适应不同的学习风格。目标不是完全拒绝技术，而是在数字和模拟方法之间找到正确的平衡。\n\n教育工作者越来越接受这种混合模式。他们不是专门选择一种方法，而是将数字和传统方法都融入教学中。关键是使学习活动与其最合适的媒介相匹配，在技术能增强学习的地方使用技术，在传统方法证明更优越的地方回归传统方法。',
     vocabulary: [
       {
         id: 'v27',
