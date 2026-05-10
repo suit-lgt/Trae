@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { X, Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, Play, Pause, Volume2, VolumeX, Maximize, RotateCcw } from 'lucide-react';
 import { Vocabulary } from '../types';
 
 interface VideoPlayerProps {
@@ -12,205 +12,60 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({ vocabulary, onClose })
   const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [isGenerating, setIsGenerating] = useState(true);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animationRef = useRef<number>();
-  const startTimeRef = useRef<number>(0);
+  const [currentPhase, setCurrentPhase] = useState<'word' | 'phonetic' | 'definition' | 'complete'>('word');
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsGenerating(false);
       startAnimation();
-    }, 2000);
+    }, 1500);
 
     return () => clearTimeout(timer);
   }, []);
 
   const startAnimation = () => {
     setIsPlaying(true);
-    startTimeRef.current = Date.now();
-    animate();
-  };
+    setProgress(0);
+    setCurrentPhase('word');
 
-  const animate = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const phases = [
+      { phase: 'word' as const, duration: 3000 },
+      { phase: 'phonetic' as const, duration: 3000 },
+      { phase: 'definition' as const, duration: 6000 },
+      { phase: 'complete' as const, duration: 3000 },
+    ];
 
-    const elapsed = Date.now() - startTimeRef.current;
-    const duration = 15000;
-    const progress = Math.min(elapsed / duration, 1);
-    setProgress(progress * 100);
+    let currentPhaseIndex = 0;
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    drawBackground(ctx, canvas.width, canvas.height, progress);
-    drawWord(ctx, canvas.width, canvas.height, vocabulary.word, progress);
-    drawPhonetic(ctx, canvas.width, canvas.height, vocabulary.phonetic, progress);
-    drawDefinition(ctx, canvas.width, canvas.height, vocabulary.definition, progress);
-    drawWaveform(ctx, canvas.width, canvas.height, elapsed, progress);
-
-    if (progress < 1 && isPlaying) {
-      animationRef.current = requestAnimationFrame(animate);
-    } else if (progress >= 1) {
-      setIsPlaying(false);
-    }
-  };
-
-  const drawBackground = (ctx: CanvasRenderingContext2D, w: number, h: number, progress: number) => {
-    const gradient = ctx.createLinearGradient(0, 0, w, h);
-    gradient.addColorStop(0, '#0ea5e9');
-    gradient.addColorStop(0.5, '#6366f1');
-    gradient.addColorStop(1, '#8b5cf6');
-    
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, w, h);
-
-    ctx.globalAlpha = 0.1;
-    for (let i = 0; i < 20; i++) {
-      const x = (Math.sin(i * 0.5 + progress * 2) + 1) * w * 0.5;
-      const y = (Math.cos(i * 0.7 + progress * 2) + 1) * h * 0.5;
-      const radius = 50 + Math.sin(i + progress * 3) * 30;
-      
-      ctx.beginPath();
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  };
-
-  const drawWord = (ctx: CanvasRenderingContext2D, w: number, h: number, word: string, progress: number) => {
-    const scale = 0.5 + progress * 0.5;
-    const y = h * 0.35;
-    
-    ctx.save();
-    ctx.translate(w / 2, y);
-    ctx.scale(scale, scale);
-    
-    ctx.font = 'bold 64px Inter, system-ui';
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
-    ctx.shadowBlur = 20;
-    ctx.shadowOffsetY = 5;
-    ctx.fillText(word, 0, 0);
-    
-    ctx.restore();
-  };
-
-  const drawPhonetic = (ctx: CanvasRenderingContext2D, w: number, h: number, phonetic: string, progress: number) => {
-    if (progress < 0.2) return;
-    
-    const opacity = (progress - 0.2) / 0.3;
-    const y = h * 0.5;
-    
-    ctx.save();
-    ctx.globalAlpha = opacity;
-    ctx.font = '28px Inter, system-ui';
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-    ctx.textAlign = 'center';
-    ctx.fillText(phonetic, w / 2, y);
-    ctx.restore();
-  };
-
-  const drawDefinition = (ctx: CanvasRenderingContext2D, w: number, h: number, definition: string, progress: number) => {
-    if (progress < 0.4) return;
-    
-    const opacity = Math.min((progress - 0.4) / 0.3, 1);
-    const y = h * 0.65;
-    
-    ctx.save();
-    ctx.globalAlpha = opacity * 0.9;
-    
-    ctx.font = '24px Inter, system-ui';
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'center';
-    
-    const maxWidth = w * 0.8;
-    const words = definition.split('');
-    let line = '';
-    const lines: string[] = [];
-    
-    for (const char of words) {
-      const testLine = line + char;
-      const metrics = ctx.measureText(testLine);
-      if (metrics.width > maxWidth && line.length > 0) {
-        lines.push(line);
-        line = char;
-      } else {
-        line = testLine;
+    const runPhase = () => {
+      if (currentPhaseIndex >= phases.length) {
+        setIsPlaying(false);
+        setProgress(100);
+        return;
       }
-    }
-    if (line) lines.push(line);
-    
-    const lineHeight = 36;
-    const startY = y - ((lines.length - 1) * lineHeight) / 2;
-    
-    lines.forEach((l, i) => {
-      ctx.fillText(l, w / 2, startY + i * lineHeight);
-    });
-    
-    ctx.restore();
-  };
 
-  const drawWaveform = (ctx: CanvasRenderingContext2D, w: number, h: number, elapsed: number, progress: number) => {
-    if (progress < 0.6) return;
-    
-    const opacity = (progress - 0.6) / 0.4;
-    const y = h * 0.85;
-    
-    ctx.save();
-    ctx.globalAlpha = opacity * 0.6;
-    
-    const bars = 40;
-    const barWidth = 4;
-    const gap = 8;
-    
-    for (let i = 0; i < bars; i++) {
-      const x = w / 2 - (bars * (barWidth + gap)) / 2 + i * (barWidth + gap);
-      const barHeight = 10 + Math.sin(i * 0.3 + elapsed * 0.01) * 20 + Math.random() * 10;
-      
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.roundRect(x, y - barHeight / 2, barWidth, barHeight, 2);
-      ctx.fill();
-    }
-    
-    ctx.restore();
+      const current = phases[currentPhaseIndex];
+      setCurrentPhase(current.phase);
+      setProgress(((currentPhaseIndex + 1) / phases.length) * 100);
+
+      setTimeout(() => {
+        currentPhaseIndex++;
+        runPhase();
+      }, current.duration);
+    };
+
+    runPhase();
   };
 
   const togglePlay = () => {
     if (isPlaying) {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
       setIsPlaying(false);
     } else {
       startAnimation();
     }
   };
 
-  const toggleMute = () => {
-    setIsMuted(!isMuted);
-  };
-
-  const handleFullscreen = () => {
-    const canvas = canvasRef.current;
-    if (canvas && document.fullscreenEnabled) {
-      if (!document.fullscreenElement) {
-        canvas.requestFullscreen();
-      } else {
-        document.exitFullscreen();
-      }
-    }
-  };
-
   const handleReplay = () => {
-    setProgress(0);
     startAnimation();
   };
 
@@ -231,33 +86,122 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({ vocabulary, onClose })
           </button>
         </div>
 
-        {/* Video Canvas */}
-        <div className="relative bg-slate-900 rounded-2xl overflow-hidden aspect-video">
+        {/* Video Content Area */}
+        <div className="relative bg-gradient-to-br from-primary-600 via-indigo-600 to-purple-600 rounded-2xl overflow-hidden aspect-video">
+          {/* Animated Background */}
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute top-0 left-1/4 w-64 h-64 bg-white/5 rounded-full blur-3xl animate-pulse" />
+            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/3 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
+          </div>
+
           {isGenerating ? (
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <div className="w-16 h-16 border-4 border-primary-500 border-t-transparent rounded-full animate-spin mb-4" />
+              <div className="w-16 h-16 border-4 border-white/30 border-t-white rounded-full animate-spin mb-4" />
               <p className="text-white/80 font-medium">AI 正在生成视频...</p>
               <p className="text-white/50 text-sm mt-2">请稍候片刻</p>
             </div>
           ) : (
-            <>
-              <canvas
-                ref={canvasRef}
-                width={1280}
-                height={720}
-                className="w-full h-full"
-              />
-              
-              {/* Progress Bar */}
-              <div className="absolute bottom-20 left-0 right-0 px-6">
-                <div className="h-1 bg-white/20 rounded-full overflow-hidden">
-                  <div 
-                    className="h-full bg-primary-400 rounded-full transition-all duration-100"
-                    style={{ width: `${progress}%` }}
-                  />
-                </div>
+            <div className="absolute inset-0 flex flex-col items-center justify-center p-8">
+              {/* Word */}
+              <div 
+                className={`transition-all duration-1000 ${
+                  currentPhase === 'word' || currentPhase === 'phonetic' || currentPhase === 'definition'
+                    ? 'opacity-100 scale-100'
+                    : 'opacity-0 scale-90'
+                }`}
+              >
+                <h2 
+                  className="text-5xl md:text-7xl font-bold text-white text-center drop-shadow-lg"
+                  style={{ 
+                    textShadow: '0 4px 20px rgba(0, 0, 0, 0.3), 0 0 60px rgba(255, 255, 255, 0.1)'
+                  }}
+                >
+                  {vocabulary.word}
+                </h2>
               </div>
-            </>
+
+              {/* Phonetic */}
+              <div 
+                className={`transition-all duration-1000 mt-4 ${
+                  currentPhase === 'phonetic' || currentPhase === 'definition'
+                    ? 'opacity-100 translate-y-0'
+                    : 'opacity-0 translate-y-4'
+                }`}
+              >
+                <p className="text-xl md:text-2xl text-white/80 font-mono tracking-wide">
+                  {vocabulary.phonetic}
+                </p>
+              </div>
+
+              {/* Part of Speech */}
+              <div 
+                className={`transition-all duration-1000 mt-2 ${
+                  currentPhase === 'phonetic' || currentPhase === 'definition'
+                    ? 'opacity-100'
+                    : 'opacity-0'
+                }`}
+              >
+                <span className="px-4 py-1 bg-white/20 rounded-full text-white/90 text-sm">
+                  {vocabulary.pos}
+                </span>
+              </div>
+
+              {/* Definition */}
+              <div 
+                className={`transition-all duration-1000 mt-8 max-w-2xl text-center ${
+                  currentPhase === 'definition'
+                    ? 'opacity-100 translate-y-0'
+                    : 'opacity-0 translate-y-4'
+                }`}
+              >
+                <p className="text-lg md:text-xl text-white/90 leading-relaxed">
+                  {vocabulary.definition}
+                </p>
+              </div>
+
+              {/* Example */}
+              {vocabulary.example && (
+                <div 
+                  className={`transition-all duration-1000 mt-6 max-w-xl text-center ${
+                    currentPhase === 'definition'
+                      ? 'opacity-100 translate-y-0'
+                      : 'opacity-0 translate-y-4'
+                  }`}
+                >
+                  <div className="p-4 bg-white/10 backdrop-blur-sm rounded-xl">
+                    <p className="text-white/80 text-sm italic">
+                      "{vocabulary.example.sentence}"
+                    </p>
+                    <p className="text-white/50 text-xs mt-2">— {vocabulary.example.source}</p>
+                  </div>
+                </div>
+              )}
+
+              {/* Complete State */}
+              <div 
+                className={`transition-all duration-1000 flex items-center gap-4 ${
+                  currentPhase === 'complete'
+                    ? 'opacity-100 scale-100'
+                    : 'opacity-0 scale-90'
+                }`}
+              >
+                <RotateCcw className="w-8 h-8 text-white/60 animate-spin" />
+                <span className="text-white/80 text-lg">视频播放完成</span>
+              </div>
+            </div>
+          )}
+
+          {/* Progress Bar */}
+          {!isGenerating && (
+            <div className="absolute bottom-20 left-0 right-0 px-6">
+              <div className="h-1 bg-white/20 rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-white rounded-full transition-all duration-300"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+            </div>
           )}
         </div>
 
@@ -272,14 +216,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({ vocabulary, onClose })
               {isPlaying ? (
                 <Pause className="w-6 h-6 text-white" />
               ) : progress >= 100 ? (
-                <Play className="w-6 h-6 text-white" onClick={handleReplay} />
+                <RotateCcw className="w-6 h-6 text-white" onClick={handleReplay} />
               ) : (
                 <Play className="w-6 h-6 text-white" />
               )}
             </button>
             
             <button
-              onClick={toggleMute}
+              onClick={() => setIsMuted(!isMuted)}
               className="w-10 h-10 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"
             >
               {isMuted ? (
@@ -291,7 +235,16 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({ vocabulary, onClose })
           </div>
 
           <button
-            onClick={handleFullscreen}
+            onClick={() => {
+              const container = document.querySelector('.max-w-4xl');
+              if (container && document.fullscreenEnabled) {
+                if (!document.fullscreenElement) {
+                  container.requestFullscreen();
+                } else {
+                  document.exitFullscreen();
+                }
+              }
+            }}
             className="w-10 h-10 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center hover:bg-white/20 transition-colors"
           >
             <Maximize className="w-5 h-5 text-white" />
